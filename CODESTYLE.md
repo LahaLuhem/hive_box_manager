@@ -576,8 +576,8 @@ Structure and spelling here, voice in [Prose & voice](#prose).
 - **`shellcheck` is the lint contract** for `benchmark/*.sh`, mirroring `dart analyze` for Dart. It
   runs from the [`linterpol`](https://github.com/LahaLuhem/linterpol) Docker image
   (`docker compose -f .github/compose.yaml run --rm lint shellcheck benchmark/*.sh`),
-  so the only local requirement is Docker. dartender's CI enforces it, reading the check set and the
-  image tag from [`.github/lint-checks.json`](./.github/lint-checks.json).
+  so the only local requirement is Docker. dartender's CI enforces it, reading the check set from
+  [`.github/lint-checks.json`](./.github/lint-checks.json).
 - **Prefer `# shellcheck disable=SC<code>` + a one-line "why" over refactoring for simple cases.**
   Refactor when the warning points at a real bug. Reach for the directive when the code is correct
   and ShellCheck is just over-conservative. Always pair the directive with a comment.

@@ -37,8 +37,9 @@ engine, and `fpdart` is the paradigm. Rationale:
 - **`dependency_validator`** guards the dependency set. dartender's CI activates it globally and
   runs it on the package and on `example/`, so neither pubspec lists it.
 - **Container-based linters** run from the [`linterpol`](https://github.com/LahaLuhem/linterpol)
-  Docker image, not local installs, so only Docker is needed. The check set and image
-  tag live in one manifest, [`.github/lint-checks.json`](../.github/lint-checks.json), which
+  Docker image, not local installs, so only Docker is needed. Its version is in
+  [`.github/compose.yaml`](../.github/compose.yaml), and the check set in
+  [`.github/lint-checks.json`](../.github/lint-checks.json), which
   dartender's `setup.sh` writes, and dartender's CI fans a matrix over it. **A linter only this
   repo needs goes in a workflow of its own**, since the next setup run rewrites the manifest.
   Per-tool config tuned to the repo lives in `.rumdl.toml` and `.yamllint.yaml`.
