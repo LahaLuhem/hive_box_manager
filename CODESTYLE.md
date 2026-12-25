@@ -575,7 +575,7 @@ Structure and spelling here, voice in [Prose & voice](#prose).
 
 - **`shellcheck` is the lint contract** for `benchmark/*.sh`, mirroring `dart analyze` for Dart. It
   runs from the [`linterpol`](https://github.com/LahaLuhem/linterpol) Docker image
-  (`docker run --rm -v "$PWD:/work:ro" ghcr.io/lahaluhem/linterpol:latest shellcheck benchmark/*.sh`),
+  (`docker compose -f .github/compose.yaml run --rm lint shellcheck benchmark/*.sh`),
   so the only local requirement is Docker. dartender's CI enforces it, reading the check set and the
   image tag from [`.github/lint-checks.json`](./.github/lint-checks.json).
 - **Prefer `# shellcheck disable=SC<code>` + a one-line "why" over refactoring for simple cases.**
